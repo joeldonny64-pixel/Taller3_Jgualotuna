@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Taller3_Jgualotuna.Views.Resumen"
+             Title="Resumen">
+    <ContentPage.Resources>
+        <!-- Estilos explícitos -->
+        <Style x:Key="TituloLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="TextColor" Value="#5B2CFA"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="DatoLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="10">
+            <Image Source="usuario.png" HeightRequest="90" HorizontalOptions="Center"/>
+
+            <Label Text="Resumen de Datos"
+                   Style="{StaticResource TituloLabel}"/>
+
+            <Label x:Name="lblDatos" Style="{StaticResource DatoLabel}"/>
+
+            <Button Text="Exportar a Archivo TXT"
+                    BackgroundColor="#0C2D84"
+                    TextColor="White"
+                    Clicked="OnExportarClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

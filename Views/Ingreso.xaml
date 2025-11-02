@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Taller3_Jgualotuna.Views.Ingreso"
+             Title="Ingreso">
+
+    <ContentPage.Resources>
+        <!-- Estilos implícitos -->
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="PlaceholderColor" Value="#7D7D7D"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#5B2CFA"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="12">
+
+            <Image Source="logo_uisrael.png" HeightRequest="80" HorizontalOptions="Center" />
+
+            <Label Text="Formulario de Contacto"
+                   FontSize="22"
+                   HorizontalOptions="Center"
+                   TextColor="#0C2D84"
+                   FontAttributes="Bold"/>
+
+            <Picker x:Name="pkIdentificacion"
+                    Title="Tipo de Identificación">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>CI</x:String>
+                        <x:String>RUC</x:String>
+                        <x:String>Pasaporte</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Entry x:Name="txtIdentificacion" Placeholder="Número de Identificación"/>
+            <Entry x:Name="txtNombres" Placeholder="Nombres"/>
+            <Entry x:Name="txtApellidos" Placeholder="Apellidos"/>
+            <DatePicker x:Name="dpFecha" />
+            <Entry x:Name="txtCorreo" Placeholder="Correo Electrónico" Keyboard="Email"/>
+            <Entry x:Name="txtSalario" Placeholder="Salario" Keyboard="Numeric"/>
+
+            <Button Text="Guardar y Ver Resumen" Clicked="OnGuardarClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
